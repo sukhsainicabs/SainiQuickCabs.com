@@ -9,17 +9,28 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://SainiQuickCabs.in/">
 
+<!-- Favicon / browser-tab icon (logo files must sit in the SAME folder as index.html) -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="SainiQuickCabs.in — All India Permit Cab Service">
 <meta property="og:description" content="Customers are not our source of income, they are our responsibility. All India Tourist Permit cabs — All India to All India.">
 <meta property="og:url" content="https://SainiQuickCabs.in/">
 <meta property="og:site_name" content="SainiQuickCabs.in">
+<!-- Image shown when the link is shared on WhatsApp / Facebook (needs the full web address) -->
+<meta property="og:image" content="https://SainiQuickCabs.in/logo-share.jpg">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SainiQuickCabs.in — All India Permit Cab Service">
 <meta name="twitter:description" content="All India cab & tour service — All India to All India. Book on WhatsApp or call now.">
+<meta name="twitter:image" content="https://SainiQuickCabs.in/logo-share.jpg">
 
 <!-- Structured Data: Local Business -->
 <script type="application/ld+json">
@@ -27,7 +38,8 @@
   "@context": "https://schema.org",
   "@type": "TaxiService",
   "name": "SainiQuickCabs.in",
-  "image": "",
+  "image": "https://SainiQuickCabs.in/logo-share.jpg",
+  "logo": "https://SainiQuickCabs.in/logo-share.jpg",
   "telephone": "+91-8728021605",
   "email": "Sukhsainicabs@gmail.com",
   "address": {
@@ -146,12 +158,14 @@ h1,h2,h3,h4{ font-family:var(--font-display); margin:0; color:var(--navy-900); }
 }
 .header-inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 24px; }
 .brand{ display:flex; align-items:center; gap:10px; }
-.brand-mark{
-  width:40px; height:40px; border-radius:10px;
-  background:linear-gradient(135deg,var(--gold-500),var(--gold-300));
-  display:flex; align-items:center; justify-content:center;
-  font-family:var(--font-display); font-weight:700; color:var(--navy-950); font-size:19px;
+/* Logo image (replaces the old gold "S" box). Change width/height here to resize everywhere. */
+.brand-logo{
+  width:46px; height:46px; border-radius:50%;
+  object-fit:contain; flex-shrink:0; display:block;
+  background:var(--white);                 /* white ring keeps the logo crisp on the dark header */
+  box-shadow:0 0 0 2px rgba(232,194,122,0.55);
 }
+@media (max-width:520px){ .brand-logo{ width:40px; height:40px; } }
 .brand-text{ line-height:1.15; }
 .brand-text strong{ display:block; color:var(--white); font-family:var(--font-display); font-size:19px; font-weight:600; letter-spacing:.01em; }
 .brand-text span{ display:block; color:var(--gold-300); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; }
@@ -190,6 +204,23 @@ h1,h2,h3,h4{ font-family:var(--font-display); margin:0; color:var(--navy-900); }
 }
 @media (max-width:520px){
   .brand-text strong{ font-size:16.5px; }
+}
+
+/* Small phones: keep logo + Call + WhatsApp + menu (☰) all inside the screen.
+   (Without this the ☰ button was pushed off the right edge.) */
+@media (max-width:480px){
+  .header-inner{ padding:12px 14px; gap:8px; }
+  .brand{ gap:8px; min-width:0; }
+  .brand-text strong{ font-size:15px; }
+  .site-header .brand-text span{ display:none; } /* hides "ALL INDIA PERMIT" under the name in the header on phones */
+  .call-btn .label{ display:none; }              /* Call button becomes a round phone icon */
+  .call-btn{ padding:9px; }
+  .call-btn svg{ width:17px; height:17px; }
+  .header-actions{ gap:6px; }
+  .nav-toggle{ padding:4px; }
+}
+@media (max-width:350px){
+  .wa-btn{ display:none; }                       /* very tiny screens: floating WhatsApp button still available */
 }
 
 /* ============================================================
@@ -452,7 +483,7 @@ footer h5{ color:var(--white); font-size:14px; letter-spacing:.05em; text-transf
 <header class="site-header">
   <div class="header-inner">
     <a href="#home" class="brand">
-      <span class="brand-mark">S</span>
+      <img class="brand-logo" src="logo.png" alt="SainiQuickCabs logo" width="46" height="46">
       <span class="brand-text">
         <strong>SainiQuickCabs</strong>
         <span>All India Permit</span>
@@ -952,7 +983,7 @@ footer h5{ color:var(--white); font-size:14px; letter-spacing:.05em; text-transf
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <span class="brand-mark">S</span>
+          <img class="brand-logo" src="logo.png" alt="SainiQuickCabs logo" width="46" height="46" loading="lazy">
           <span class="brand-text">
             <strong>SainiQuickCabs.in</strong>
             <span>All India Permit</span>
